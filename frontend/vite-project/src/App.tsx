@@ -1,8 +1,7 @@
 import { NavLink, Routes, Route } from 'react-router-dom'
 import logo from "./kepek/Logo.png"
-import Fooldal from './pages/Fooldal'
 import Games from './pages/Games'
-import Versenyek from './pages/Versenyek'
+import News from './pages/News'
 import Teams from './pages/Teams'
 import './App.css'
 
@@ -14,8 +13,8 @@ function App() {
           <header>
             <NavLink to="/" className="brand-logo"><img src={logo} height="200" width="200" alt="" /></NavLink>
             <nav className='nav-Links'>
+                <NavLink to="/News" className={({isActive}) => (isActive? 'nav-item active' : 'nav-item')}>News</NavLink>
                 <NavLink to="/Teams" className={({isActive}) => (isActive? 'nav-item active' : 'nav-item')}>Teams</NavLink>
-                <NavLink to="/Versenyek" className={({isActive}) => (isActive? 'nav-item active' : 'nav-item')}>Versenyek</NavLink>
                 <NavLink to="/Games" className={({isActive}) => (isActive? 'nav-item active' : 'nav-item')}>Games</NavLink>
             </nav>
           </header>
@@ -23,9 +22,8 @@ function App() {
 
           <main className='main-content'>
               <Routes>
-                  <Route path='/' element={<Fooldal/>}/>
+                  <Route path='/News' element={<News/>}/>
                   <Route path='/Teams' element={<Teams/>}/>
-                  <Route path='/Versenyek' element={<Versenyek/>}/>
                   <Route path='/Games' element={<Games/>}/>
               </Routes>
           </main>
