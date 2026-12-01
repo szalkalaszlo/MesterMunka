@@ -4,3 +4,5 @@ export interface NewsItem {
   description: string;
   imageUrl?: string;
 }
+
+//asd
